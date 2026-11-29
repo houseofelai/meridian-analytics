@@ -1,0 +1,16 @@
+[project]
+name = "meridian-analytics-api"
+version = "0.1.0"
+description = "API for the Meridian Analytics demo dashboard (synthetic data only)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI's Depends() in argument defaults is idiomatic
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
