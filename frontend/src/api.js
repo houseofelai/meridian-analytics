@@ -42,3 +42,23 @@ export function fetchTransactions(token, accountId, filters) {
     token,
   )
 }
+
+export async function downloadTransactionsCsv(token, accountId, filters) {
+  const { type, category, search } = filters
+  const path = `/api/accounts/${accountId}/transactions/export.csv${query({ type, category, search })}`
+  const response = await fetch(`${API_URL}${path}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!response.ok) {
+    throw new Error(`Export failed (${response.status})`)
+  }
+
+  const disposition = response.headers.get('Content-Disposition') ?? ''
+  const filename = disposition.match(/filename="(.+)"/)?.[1] ?? 'transactions.csv'
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}

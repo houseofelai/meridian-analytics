@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .db import SessionLocal
-from .routers import accounts, dashboard, fx, ingest, transactions
+from .routers import accounts, dashboard, exports, fx, ingest, transactions
 from .seed import seed
 
 
@@ -27,6 +27,7 @@ app.add_middleware(
 app.include_router(accounts.router)
 app.include_router(dashboard.router)
 app.include_router(transactions.router)
+app.include_router(exports.router)
 app.include_router(ingest.router)
 app.include_router(fx.router)
 
