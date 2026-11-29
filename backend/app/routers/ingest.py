@@ -7,12 +7,16 @@ retry on timeouts, so the same batch can arrive more than once.
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from ..auth import get_current_user
+from ..auth import get_current_user, require_account_access
 from ..db import get_db
 from ..models import Account, Transaction, User
 from ..schemas import FeedBatch, ImportResult
 
-router = APIRouter(prefix="/api/accounts/{account_id}", tags=["ingest"])
+router = APIRouter(
+    prefix="/api/accounts/{account_id}",
+    tags=["ingest"],
+    dependencies=[Depends(require_account_access)],
+)
 
 
 @router.post("/transactions/import", response_model=ImportResult)

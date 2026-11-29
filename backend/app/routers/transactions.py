@@ -5,12 +5,16 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..auth import get_current_user
+from ..auth import get_current_user, require_account_access
 from ..db import get_db
 from ..models import Transaction, User
 from ..schemas import TransactionOut
 
-router = APIRouter(prefix="/api/accounts/{account_id}", tags=["transactions"])
+router = APIRouter(
+    prefix="/api/accounts/{account_id}",
+    tags=["transactions"],
+    dependencies=[Depends(require_account_access)],
+)
 
 
 @router.get("/transactions", response_model=list[TransactionOut])

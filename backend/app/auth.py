@@ -24,3 +24,16 @@ def get_current_user(
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid token")
     return user
+
+
+def require_account_access(
+    account_id: int,
+    user: User = Depends(get_current_user),
+) -> User:
+    """Reject requests for an account the signed-in user does not belong to.
+
+    Responds with 404 rather than 403 so callers cannot probe which account IDs exist.
+    """
+    if user.account_id != account_id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Account not found")
+    return user
