@@ -132,6 +132,10 @@ input[type='search'] {
   font-variant-numeric: tabular-nums;
 }
 
+.kpi__value--negative {
+  color: var(--negative);
+}
+
 .chart--loading {
   min-height: 360px;
 }
