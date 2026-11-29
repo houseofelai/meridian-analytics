@@ -5,6 +5,7 @@ retry on timeouts, so the same batch can arrive more than once.
 """
 
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..auth import get_current_user
@@ -25,10 +26,24 @@ def import_transactions(
     if db.get(Account, account_id) is None:
         raise HTTPException(404, "Account not found")
 
-    imported = 0
+    # Feeds retry whole batches, so skip anything we have already stored.
+    incoming_ids = [item.external_id for item in batch.transactions]
+    already_stored = set(
+        db.scalars(
+            select(Transaction.external_id).where(
+                Transaction.account_id == account_id,
+                Transaction.external_id.in_(incoming_ids),
+            )
+        )
+    )
+
+    imported = skipped = 0
     for item in batch.transactions:
+        if item.external_id in already_stored:
+            skipped += 1
+            continue
         db.add(Transaction(account_id=account_id, **item.model_dump()))
         imported += 1
 
     db.commit()
-    return ImportResult(received=len(batch.transactions), imported=imported)
+    return ImportResult(received=len(batch.transactions), imported=imported, skipped=skipped)

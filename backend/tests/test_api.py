@@ -95,7 +95,7 @@ def test_import_adds_feed_transactions(client):
     }
     resp = client.post("/api/accounts/1/transactions/import", json=batch, headers=auth(HARBOURLINE))
     assert resp.status_code == 200
-    assert resp.json() == {"received": 1, "imported": 1}
+    assert resp.json() == {"received": 1, "imported": 1, "skipped": 0}
 
     rows = client.get(
         "/api/accounts/1/transactions?search=INV-900001", headers=auth(HARBOURLINE)
