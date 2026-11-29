@@ -18,6 +18,12 @@ def default_window(today: date | None = None) -> tuple[date, date]:
     return today - timedelta(days=DEFAULT_WINDOW_DAYS), today
 
 
+def resolve_window(start: date | None, end: date | None) -> tuple[date, date]:
+    """Fill in whichever end of the range is missing from the default window."""
+    default_start, default_end = default_window()
+    return start or default_start, end or default_end
+
+
 def _transactions(db: Session, account_id: int, start: date, end: date):
     query = select(Transaction).where(
         Transaction.account_id == account_id,

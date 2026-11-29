@@ -11,6 +11,8 @@ import PerformanceChart from './components/PerformanceChart.jsx'
 import Toolbar from './components/Toolbar.jsx'
 import TransactionsTable from './components/TransactionsTable.jsx'
 import { CURRENCIES, DEMO_USERS } from './demoUsers.js'
+import DateRangePicker from './components/DateRangePicker.jsx'
+import { DEFAULT_RANGE, labelFor, rangeFor } from './dateRanges.js'
 
 const EMPTY_FILTERS = { search: '', type: '', category: '' }
 
@@ -40,11 +42,12 @@ export default function App() {
   // KPI tiles and performance chart.
   const [summary, setSummary] = useState(null)
   const [series, setSeries] = useState(null)
+  const [range, setRange] = useState(DEFAULT_RANGE)
 
   useEffect(() => {
     if (!accountId || !currency) return
     let cancelled = false
-    const options = { currency }
+    const options = { currency, ...rangeFor(range) }
     Promise.all([
       fetchSummary(token, accountId, options),
       fetchTimeseries(token, accountId, options),
@@ -58,7 +61,7 @@ export default function App() {
     return () => {
       cancelled = true
     }
-  }, [token, accountId, currency])
+  }, [token, accountId, currency, range])
 
   // Recent transactions with filters.
   const [filters, setFilters] = useState(EMPTY_FILTERS)
@@ -114,6 +117,7 @@ export default function App() {
               ))}
             </select>
           </label>
+          <DateRangePicker value={range} onChange={setRange} />
           <label>
             Currency
             <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
@@ -134,7 +138,7 @@ export default function App() {
           <h1>{me ? me.account.name : 'Loading…'}</h1>
           {me && (
             <p className="muted">
-              {me.account.industry} · Trailing 12 months · Reporting in {currency}
+              {me.account.industry} · {labelFor(range)} · Reporting in {currency}
             </p>
           )}
         </div>
