@@ -169,6 +169,34 @@ input[type='search'] {
   border-bottom: 1px solid var(--line);
 }
 
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  font-size: 14px;
+}
+
+.pager__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pager button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.pager button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;

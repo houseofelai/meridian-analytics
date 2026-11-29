@@ -1,6 +1,6 @@
 import { formatDate, formatMoney } from '../format.js'
 
-export default function TransactionsTable({ rows, currency }) {
+export default function TransactionsTable({ rows, currency, page, pageSize, total, onPageChange }) {
   if (!rows) return <p className="muted">Loading transactions…</p>
   if (rows.length === 0) return <p className="muted">No transactions match these filters.</p>
 
@@ -33,6 +33,33 @@ export default function TransactionsTable({ rows, currency }) {
           ))}
         </tbody>
       </table>
+      <Pager page={page} pageSize={pageSize} total={total} onPageChange={onPageChange} />
+    </div>
+  )
+}
+
+function Pager({ page, pageSize, total, onPageChange }) {
+  const lastPage = Math.max(1, Math.ceil(total / pageSize))
+  const first = (page - 1) * pageSize + 1
+  const last = Math.min(page * pageSize, total)
+
+  return (
+    <div className="pager">
+      <span className="muted">
+        Showing {first.toLocaleString('en-GB')}–{last.toLocaleString('en-GB')} of{' '}
+        {total.toLocaleString('en-GB')}
+      </span>
+      <div className="pager__buttons">
+        <button type="button" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
+          Previous
+        </button>
+        <span>
+          Page {page} of {lastPage}
+        </span>
+        <button type="button" onClick={() => onPageChange(page + 1)} disabled={page >= lastPage}>
+          Next
+        </button>
+      </div>
     </div>
   )
 }

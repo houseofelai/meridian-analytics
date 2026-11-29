@@ -1,13 +1,19 @@
 const API_URL = import.meta.env.VITE_API_URL ?? ''
 
-async function request(path, token) {
+export const PAGE_SIZE = 50
+
+async function requestRaw(path, token) {
   const response = await fetch(`${API_URL}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   })
   if (!response.ok) {
     throw new Error(`Request failed (${response.status}): ${path}`)
   }
-  return response.json()
+  return response
+}
+
+async function request(path, token) {
+  return (await requestRaw(path, token)).json()
 }
 
 function query(params) {
@@ -35,10 +41,12 @@ export function fetchCategories(token, accountId) {
   return request(`/api/accounts/${accountId}/categories`, token)
 }
 
-export function fetchTransactions(token, accountId, filters) {
+export async function fetchTransactions(token, accountId, filters, { page = 1 } = {}) {
   const { type, category, search } = filters
-  return request(
-    `/api/accounts/${accountId}/transactions${query({ type, category, search })}`,
+  const params = { type, category, search, page, page_size: PAGE_SIZE }
+  const response = await requestRaw(
+    `/api/accounts/${accountId}/transactions${query(params)}`,
     token,
   )
+  return { rows: await response.json(), total: Number(response.headers.get('X-Total-Count') ?? 0) }
 }
