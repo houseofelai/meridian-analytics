@@ -77,6 +77,21 @@ npm run build
 
 CI runs the same checks on every pull request.
 
+## Further documentation
+
+- [Architecture](docs/architecture.md): how the pieces fit together and why
+- [API reference](docs/api.md): endpoints, parameters and examples
+- [Contributing](CONTRIBUTING.md): branch, test and pull request workflow
+
+## Troubleshooting
+
+- **Dashboard shows a "Request failed" error**: the API probably isn't
+  running. Start it from `backend/` and refresh.
+- **Figures look stale after changing `seed.py`**: delete
+  `backend/meridian.db` and restart the API to regenerate the data.
+- **`pytest` can't import `app`**: run `uvicorn` and `pytest` from inside
+  `backend/`.
+
 ## Project layout
 
 ```
