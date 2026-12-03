@@ -19,6 +19,18 @@ describe('KpiTiles', () => {
     expect(screen.getByText('1,532')).toBeInTheDocument()
   })
 
+  it('uses the same metric names as the rest of the dashboard', () => {
+    render(<KpiTiles summary={summary} />)
+    for (const label of ['Revenue', 'Expenses', 'Net profit', 'Transactions']) {
+      expect(screen.getByText(label)).toBeInTheDocument()
+    }
+  })
+
+  it('highlights a net loss', () => {
+    render(<KpiTiles summary={{ ...summary, expenses: 150000, net_profit: -30000 }} />)
+    expect(screen.getByText('-£30,000.00')).toHaveClass('kpi__value--negative')
+  })
+
   it('renders a placeholder while loading', () => {
     const { container } = render(<KpiTiles summary={null} />)
     expect(container.querySelector('.kpi-row--loading')).toBeInTheDocument()

@@ -33,10 +33,10 @@ export default function PerformanceChart({ series }) {
             formatter={(value) => formatMoney(value, currency)}
             labelFormatter={formatMonth}
           />
-          <Legend />
-          <Bar dataKey="revenue" fill="#2f6fde" radius={[3, 3, 0, 0]} />
-          <Bar dataKey="expenses" fill="#a9b8d4" radius={[3, 3, 0, 0]} />
-          <Line dataKey="net_profit" stroke="#0f9d74" strokeWidth={2} dot={false} />
+          <Legend iconType="circle" />
+          <Bar dataKey="revenue" name="Revenue" fill="#2f6fde" radius={[3, 3, 0, 0]} />
+          <Bar dataKey="expenses" name="Expenses" fill="#a9b8d4" radius={[3, 3, 0, 0]} />
+          <Line dataKey="net_profit" name="Net profit" stroke="#0f9d74" strokeWidth={2} dot={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </section>
