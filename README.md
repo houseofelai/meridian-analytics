@@ -74,7 +74,7 @@ npm run lint
 npm test
 npm run build
 ```
-To run only the dashboard tests while you work, use npm run tests from frontend/
+To run only the dashboard tests while you work, use `npm test` from `frontend/`.
 CI runs the same checks on every pull request.
 
 ## Project layout
