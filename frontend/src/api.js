@@ -23,12 +23,12 @@ export function fetchMe(token) {
   return request('/api/me', token)
 }
 
-export function fetchSummary(token, accountId, { currency }) {
-  return request(`/api/accounts/${accountId}/summary${query({ currency })}`, token)
+export function fetchSummary(token, accountId, { currency, start, end }) {
+  return request(`/api/accounts/${accountId}/summary${query({ currency, start, end })}`, token)
 }
 
-export function fetchTimeseries(token, accountId, { currency }) {
-  return request(`/api/accounts/${accountId}/timeseries${query({ currency })}`, token)
+export function fetchTimeseries(token, accountId, { currency, start, end }) {
+  return request(`/api/accounts/${accountId}/timeseries${query({ currency, start, end })}`, token)
 }
 
 export function fetchCategories(token, accountId) {
