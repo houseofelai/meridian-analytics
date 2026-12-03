@@ -32,7 +32,8 @@ def _check(code: str) -> str:
 def rate(from_currency: str, to_currency: str) -> float:
     """How many units of `to_currency` one unit of `from_currency` is worth."""
     from_currency, to_currency = _check(from_currency), _check(to_currency)
-    return RATES_PER_GBP[from_currency] / RATES_PER_GBP[to_currency]
+    # Go via GBP: divide out the source currency, then multiply into the target.
+    return RATES_PER_GBP[to_currency] / RATES_PER_GBP[from_currency]
 
 
 def convert(amount: float, from_currency: str, to_currency: str) -> float:
