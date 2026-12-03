@@ -2,12 +2,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from .. import fx, reporting
-from ..auth import get_current_user
+from ..auth import get_current_user, require_account_access
 from ..db import get_db
 from ..models import Account, User
 from ..schemas import TimeseriesOut
 
-router = APIRouter(prefix="/api/accounts/{account_id}", tags=["dashboard"])
+router = APIRouter(
+    prefix="/api/accounts/{account_id}",
+    tags=["dashboard"],
+    dependencies=[Depends(require_account_access)],
+)
 
 
 @router.get("/timeseries", response_model=TimeseriesOut)
