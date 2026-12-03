@@ -36,9 +36,12 @@ SQLAlchemy models ──► SQLite (meridian.db)
 
 ### Reporting
 
-The dashboard KPIs and chart cover the trailing twelve months by default.
-Totals are summed in the base currency and converted once at the end, so
-converted figures stay consistent between the tiles and the chart.
+The dashboard KPIs and chart use the same [reporting window](api.md#accounts).
+`monthly_series` sums revenue and expenses in the base currency for each
+month, then converts and rounds those totals to two decimal places for each
+chart point. `summarize` sums revenue and expenses across the full period
+before converting and rounding the KPI totals to two decimal places. Because
+rounding happens at different stages, chart totals can differ from the KPIs.
 
 ## Frontend
 

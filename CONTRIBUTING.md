@@ -16,7 +16,7 @@ Thanks for helping out. This guide covers the day-to-day workflow; see the
 3. Start the dashboard from `frontend/`:
 
    ```bash
-   npm start
+   npm run dev
    ```
 
 4. Make your change, with tests (see below).
@@ -24,15 +24,15 @@ Thanks for helping out. This guide covers the day-to-day workflow; see the
 
 ## Tests and checks
 
-Run these before pushing. CI runs exactly the same commands.
+Run these from the repository root before pushing. CI runs the same checks.
 
-| Area      | Command                                  |
-| --------- | ---------------------------------------- |
-| API tests | `cd backend && pytest`                   |
-| API lint  | `cd backend && ruff check . && ruff format --check .` |
-| Web lint  | `cd frontend && npm run lint`            |
-| Web tests | `cd frontend && npm test`                |
-| Web build | `cd frontend && npm run build`           |
+| Area      | Command                                                 |
+| --------- | ------------------------------------------------------- |
+| API tests | `(cd backend && pytest)`                                |
+| API lint  | `(cd backend && ruff check . && ruff format --check .)` |
+| Web lint  | `(cd frontend && npm run lint)`                         |
+| Web tests | `(cd frontend && npm test)`                             |
+| Web build | `(cd frontend && npm run build)`                        |
 
 New endpoints need API tests in `backend/tests/`. New components with logic
 need a Vitest test next to the component (`Component.test.jsx`).

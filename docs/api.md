@@ -17,8 +17,12 @@ Authorization: Bearer demo-harbourline-priya
 | GET    | `/api/accounts/{id}/summary`       | Revenue, expenses, net profit, count  |
 | GET    | `/api/accounts/{id}/timeseries`    | Monthly revenue, expenses, net profit |
 
-Both reporting endpoints accept `currency` (ISO code, defaults to the
-account's base currency) and cover the trailing twelve months.
+Both reporting endpoints accept `currency`: `GBP`, `USD`, `EUR`, `CAD`, or
+`JPY`. The default is the account's base currency.
+
+The reporting window runs from 365 days before the current date through the
+current date, inclusive. The timeseries can return up to 13 calendar-month
+buckets and only includes months with transactions.
 
 ## Transactions
 
