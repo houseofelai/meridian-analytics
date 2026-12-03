@@ -6,6 +6,7 @@ import {
   fetchTimeseries,
   fetchTransactions,
 } from './api.js'
+import ExportButton from './components/ExportButton.jsx'
 import KpiTiles from './components/KpiTiles.jsx'
 import PerformanceChart from './components/PerformanceChart.jsx'
 import Toolbar from './components/Toolbar.jsx'
@@ -143,7 +144,10 @@ export default function App() {
         <PerformanceChart series={series} />
 
         <section className="panel">
-          <h2>Recent transactions</h2>
+          <div className="panel__header">
+            <h2>Recent transactions</h2>
+            <ExportButton token={token} accountId={accountId} filters={filters} />
+          </div>
           <Toolbar filters={filters} categories={categories} onChange={setFilters} />
           <TransactionsTable rows={rows} currency={me?.account.base_currency} />
         </section>
