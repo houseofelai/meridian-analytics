@@ -1,10 +1,10 @@
-# Meridian Analytics
+# Meridian Analytics V2
 
 A lightweight financial analytics dashboard for small businesses: revenue,
 expenses, net profit, monthly performance and recent transactions, with
 filtering and currency conversion.
 
-> **Demo project.** Every business, person, counterparty and figure in this
+> **Demo project.** Every business, person, counterparty and figure in this 
 > repository is synthetic. There are no real customers, credentials, payment
 > systems or external financial services.
 
