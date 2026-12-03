@@ -72,6 +72,7 @@ class FeedBatch(BaseModel):
 class ImportResult(BaseModel):
     received: int
     imported: int
+    skipped: int = 0
 
 
 class ConversionOut(BaseModel):
